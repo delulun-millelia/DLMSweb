@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DLMSweb - 掲示板</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>DLMSweb 掲示板</h1>
+      <p class="subtitle">自由に書き込んでください</p>
+    </header>
+
+    <section class="post-form">
+      <h2>投稿する</h2>
+      <form action="/post" method="POST">
+        <div class="form-group">
+          <label for="name">名前</label>
+          <input type="text" id="name" name="name" placeholder="名前を入力" maxlength="50" required>
+        </div>
+        <div class="form-group">
+          <label for="content">メッセージ</label>
+          <textarea id="content" name="content" placeholder="メッセージを入力" maxlength="500" rows="4" required></textarea>
+        </div>
+        <button type="submit" class="btn-post">投稿する</button>
+      </form>
+    </section>
+
+    <section class="posts">
+      <h2>投稿一覧 <span class="count">{{ posts|length }}件</span></h2>
+
+      {% if posts %}
+        {% for post in posts %}
+        <div class="post-card">
+          <div class="post-header">
+            <span class="post-name">{{ post.name }}</span>
+            <span class="post-date">{{ post.created_at }}</span>
+          </div>
+          <div class="post-content">{{ post.content }}</div>
+          <div class="post-footer">
+            <form action="/delete/{{ post.id }}" method="POST" onsubmit="return confirm('削除しますか？')">
+              <button type="submit" class="btn-delete">削除</button>
+            </form>
+          </div>
+        </div>
+        {% endfor %}
+      {% else %}
+        <p class="no-posts">まだ投稿がありません。最初の投稿をしてみましょう。</p>
+      {% endif %}
+    </section>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
